@@ -1,0 +1,210 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+/* Top Bar */
+.topbar {
+  text-align: center;
+  padding: 20px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.topbar h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #a5b4fc;
+}
+
+.topbar p {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* App Container */
+.app {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+/* Input Card */
+.task-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.task-input input,
+.task-input select {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+.task-input input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+/* Row layout */
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row input,
+.row select {
+  flex: 1;
+}
+
+/* Button */
+#addTaskBtn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: rgb(75, 29, 81);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#addTaskBtn:hover {
+  transform: scale(1.02);
+}
+
+/* Controls */
+.controls {
+  margin-top: 20px;
+}
+
+#search {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+/* Progress bar */
+.progress {
+  margin-top: 10px;
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e, #06b6d4);
+  transition: 0.3s ease;
+}
+
+/* Task List */
+.task-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Task Card */
+.task {
+  background: rgba(255,255,255,0.06);
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-title {
+  font-weight: 600;
+}
+
+.task-meta {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Priority colors */
+.high {
+  border-left: 4px solid #ef4444;
+}
+.medium {
+  border-left: 4px solid #f59e0b;
+}
+.low {
+  border-left: 4px solid #22c55e;
+}
+
+/* Buttons */
+.task button {
+  background: transparent;
+  border: none;
+  color: #60a6ce;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.task button:hover {
+  opacity: 1;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+  }
+}
+select option {
+    color: #121212; /* Makes the text dark gray/black inside the list */
+    background-color: #ffffff; 
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#4f46e5"/>
+
+  <title>Israt Task Manager</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <h1>Israt Task Manager</h1>
+    <p>Plan. Focus. Execute.</p>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="app">
+
+    <!-- Input Section -->
+    <section class="task-input">
+      
+      <input type="text" id="taskTitle" placeholder="Enter task..." />
+
+      <div class="row">
+        <input type="date" id="taskDate" />
+        <input type="time" id="taskTime" />
+      </div>
+
+      <div class="row">
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <select id="category">
+          <option value="study">Study</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <select id="reminder">
+          <option value="0">No reminder</option>
+          <option value="10">10 min before</option>
+          <option value="15">15 min before</option>
+          <option value="30">30 min before</option>
+        </select>
+
+        <select id="repeat">
+          <option value="none">No repeat</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </div>
+
+      <button id="addTaskBtn">+ Add Task</button>
+    </section>
+
+    <!-- Search + Progress -->
+    <section class="controls">
+      <input type="text" id="search" placeholder="Search tasks..." />
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+    </section>
+
+    <!-- Task List -->
+    <section id="taskList" class="task-list">
+      <!-- Dynamic tasks will appear here -->
+    </section>
+
+  </main>
+
+  <!-- App Script -->
+  <script src="script.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker Registered"))
+        .catch(err => console.log("SW error:", err));
+    }
+  </script>
+
+</body>
+</html>
